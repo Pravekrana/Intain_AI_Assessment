@@ -1,0 +1,320 @@
+<html><head><title>Data Intelligence Report</title><style>body{font-family:Arial;margin:32px;line-height:1.45}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 8px}code{background:#f3f3f3;padding:1px 3px}</style></head><body>
+<h1>Data Intelligence Report</h1>
+<p>Train rows: 48,000. Test rows: 9,600. Mean train data-quality score: 91.97.</p>
+<h2>Top missingness</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>missing_rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>document_status</td>
+      <td>0.0151</td>
+    </tr>
+    <tr>
+      <td>loan_id</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>original_balance</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>interest_rate</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>credit_score_band</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>origination_month</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>ltv_band</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>dti_band</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>loan_purpose</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>state</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>property_type</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>servicer_name</td>
+      <td>0.0000</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Validation rule break rates</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rule</th>
+      <th>rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>balance_break</td>
+      <td>0.0700</td>
+    </tr>
+    <tr>
+      <td>date_break</td>
+      <td>0.0000</td>
+    </tr>
+    <tr>
+      <td>status_break</td>
+      <td>0.0095</td>
+    </tr>
+    <tr>
+      <td>doc_gap</td>
+      <td>0.1523</td>
+    </tr>
+    <tr>
+      <td>stale_record</td>
+      <td>0.3849</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Train versus test drift</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>standardized_shift</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>loan_age_months</td>
+      <td>1.784447</td>
+    </tr>
+    <tr>
+      <td>remaining_term_months</td>
+      <td>1.784447</td>
+    </tr>
+    <tr>
+      <td>current_balance</td>
+      <td>0.361412</td>
+    </tr>
+    <tr>
+      <td>prepayment_flag</td>
+      <td>0.214542</td>
+    </tr>
+    <tr>
+      <td>balance_ratio</td>
+      <td>0.200934</td>
+    </tr>
+    <tr>
+      <td>stale_update_days</td>
+      <td>0.007931</td>
+    </tr>
+    <tr>
+      <td>days_past_due</td>
+      <td>0.007187</td>
+    </tr>
+    <tr>
+      <td>doc_missing</td>
+      <td>0.001771</td>
+    </tr>
+    <tr>
+      <td>modification_flag</td>
+      <td>0.001062</td>
+    </tr>
+    <tr>
+      <td>default_flag</td>
+      <td>0.000604</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Top reviewer anomalies</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>loan_id</th>
+      <th>reporting_month</th>
+      <th>anomaly_score</th>
+      <th>exception_type</th>
+      <th>top_drivers</th>
+      <th>action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LN002068</td>
+      <td>2025-12-01</td>
+      <td>0.593000</td>
+      <td>balance_break</td>
+      <td>remaining_term_months=-1.41; intercept=-1.06; occupancy_type=owner=-1.05; days_past_due=+0.66; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN002210</td>
+      <td>2025-12-01</td>
+      <td>0.515054</td>
+      <td>document_gap</td>
+      <td>intercept=-1.06; occupancy_type=owner=-1.05; loan_age_months=-1.03; remaining_term_months=-1.03; doc_missing=-0.78</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN000619</td>
+      <td>2025-12-01</td>
+      <td>0.512896</td>
+      <td>document_gap</td>
+      <td>remaining_term_months=-1.56; credit_score_mid=+1.12; intercept=-1.06; doc_missing=-0.78; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN002379</td>
+      <td>2025-12-01</td>
+      <td>0.512084</td>
+      <td>document_gap</td>
+      <td>loan_age_months=-1.10; remaining_term_months=-1.10; intercept=-1.06; days_past_due=+1.05; occupancy_type=owner=-1.05</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN000974</td>
+      <td>2025-10-01</td>
+      <td>0.510370</td>
+      <td>balance_break</td>
+      <td>remaining_term_months=-1.41; intercept=-1.06; occupancy_type=owner=-1.05; ltv_mid=+0.99; doc_missing=-0.78</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN000347</td>
+      <td>2025-11-01</td>
+      <td>0.509776</td>
+      <td>document_gap</td>
+      <td>occupancy_type=owner=-1.05; doc_missing=-0.78; loan_age_months=-0.72; remaining_term_months=-0.72; credit_score_mid=-0.56</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN002301</td>
+      <td>2025-10-01</td>
+      <td>0.509468</td>
+      <td>balance_break</td>
+      <td>remaining_term_months=-1.41; intercept=-1.06; ltv_mid=+0.99; doc_missing=-0.78; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001699</td>
+      <td>2025-10-01</td>
+      <td>0.506218</td>
+      <td>balance_break</td>
+      <td>occupancy_type=owner=-1.05; doc_missing=-0.78; loan_age_months=-0.65; remaining_term_months=-0.65; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001047</td>
+      <td>2025-09-01</td>
+      <td>0.502650</td>
+      <td>document_gap</td>
+      <td>intercept=-1.06; occupancy_type=owner=-1.05; loan_age_months=-0.87; remaining_term_months=-0.87; doc_missing=-0.78</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN000904</td>
+      <td>2025-09-01</td>
+      <td>0.501342</td>
+      <td>document_gap</td>
+      <td>credit_score_mid=+1.96; days_past_due=+1.33; intercept=-1.06; occupancy_type=owner=-1.05; loan_age_months=-1.03</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001383</td>
+      <td>2025-10-01</td>
+      <td>0.500389</td>
+      <td>balance_break</td>
+      <td>intercept=-1.06; occupancy_type=owner=-1.05; doc_missing=-0.78; loan_age_months=-0.72; remaining_term_months=-0.72</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001340</td>
+      <td>2025-10-01</td>
+      <td>0.499928</td>
+      <td>document_gap</td>
+      <td>loan_age_months=-1.03; remaining_term_months=-1.03; doc_missing=-0.78; prepayment_flag=-0.54; balance_ratio=-0.49</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN000908</td>
+      <td>2025-10-01</td>
+      <td>0.497869</td>
+      <td>document_gap</td>
+      <td>remaining_term_months=-1.18; intercept=-1.06; occupancy_type=owner=-1.05; doc_missing=-0.78; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001699</td>
+      <td>2025-09-01</td>
+      <td>0.496170</td>
+      <td>balance_break</td>
+      <td>occupancy_type=owner=-1.05; doc_missing=-0.78; loan_purpose=purchase=-0.61; current_status=current=-0.59; loan_age_months=-0.57</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001605</td>
+      <td>2025-09-01</td>
+      <td>0.495444</td>
+      <td>document_gap</td>
+      <td>intercept=-1.06; occupancy_type=owner=-1.05; doc_missing=-0.78; loan_age_months=-0.65; remaining_term_months=-0.65</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001368</td>
+      <td>2025-11-01</td>
+      <td>0.495339</td>
+      <td>document_gap</td>
+      <td>occupancy_type=owner=-1.05; doc_missing=-0.78; loan_age_months=-0.72; remaining_term_months=-0.72; ltv_mid=+0.56</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001100</td>
+      <td>2025-09-01</td>
+      <td>0.494577</td>
+      <td>document_gap</td>
+      <td>intercept=-1.06; occupancy_type=owner=-1.05; loan_age_months=-1.03; remaining_term_months=-1.03; ltv_mid=+0.99</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN000077</td>
+      <td>2025-11-01</td>
+      <td>0.494464</td>
+      <td>document_gap</td>
+      <td>remaining_term_months=-1.41; intercept=-1.06; occupancy_type=owner=-1.05; doc_missing=-0.78; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001595</td>
+      <td>2025-11-01</td>
+      <td>0.493913</td>
+      <td>document_gap</td>
+      <td>remaining_term_months=-1.48; intercept=-1.06; occupancy_type=owner=-1.05; doc_missing=-0.78; loan_purpose=purchase=-0.61</td>
+      <td>manual_review</td>
+    </tr>
+    <tr>
+      <td>LN001761</td>
+      <td>2025-12-01</td>
+      <td>0.493433</td>
+      <td>document_gap</td>
+      <td>remaining_term_months=-1.33; intercept=-1.06; occupancy_type=owner=-1.05; doc_missing=-0.78; credit_score_mid=-0.56</td>
+      <td>manual_review</td>
+    </tr>
+  </tbody>
+</table>
+</body></html>

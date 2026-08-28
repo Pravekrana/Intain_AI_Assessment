@@ -1,0 +1,7 @@
+{
+  "balance_not_above_original": "current_balance should not materially exceed original_balance",
+  "prepaid_zero_balance": "prepaid loans should have near-zero current balance",
+  "default_dpd_consistency": "default loans should have days_past_due >= 90",
+  "date_order": "reporting_month should be on or after origination_month",
+  "document_gap": "missing or pending documents require review"
+}

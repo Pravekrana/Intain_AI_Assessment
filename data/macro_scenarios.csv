@@ -1,0 +1,4 @@
+scenario,rate_shock_bps,credit_score_shift,delinquency_multiplier,prepayment_multiplier
+base,0,0,1.0,1.0
+adverse_credit,125,-45,1.45,0.75
+high_prepayment,-150,10,0.92,1.85
